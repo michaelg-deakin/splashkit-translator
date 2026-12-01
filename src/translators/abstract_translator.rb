@@ -255,7 +255,8 @@ module Translators
       raise "Need exactly one match for #{path}" unless files.length == 1
       template = read_res_file(files.first).strip << "\n"
 
-      ERB.new(template, nil, '>').result(namespace.nil? ? binding : namespace.get_binding )
+     # ERB.new(template, nil, '>').result(namespace.nil? ? binding : namespace.get_binding )
+      ERB.new(template, trim_mode: '>').result(namespace.nil? ? binding : namespace.get_binding)
     end
 
     #
