@@ -5,6 +5,14 @@ using namespace std;
 
 namespace splashkit_lib
 {
+  struct json_data
+  {
+      int value;
+  };
+  static json_data first_json{1};
+  static json_data second_json{2};
+  static json_data third_json{3};
+
   string print_string(const string &message)
   {
     cout << message;
@@ -71,6 +79,42 @@ namespace splashkit_lib
       vector<string> result;
       result.push_back("Hello World!");
       return result;
+  }
+
+  vector<line> get_lines()
+  {
+      line result;
+      result.start_point = {1.0, 2.0};
+      result.end_point = {3.0, 4.0};
+      return {result};
+  }
+
+  void update_lines(vector<line> &lines)
+  {
+      if (!lines.empty())
+      {
+          lines[0].start_point.x += 10.0;
+      }
+      lines.push_back({{5.0, 6.0}, {7.0, 8.0}});
+  }
+
+  vector<triangle> get_triangles()
+  {
+      triangle result;
+      result.points[0] = {1.0, 2.0};
+      result.points[1] = {3.0, 4.0};
+      result.points[2] = {5.0, 6.0};
+      return {result};
+  }
+
+  vector<json> get_json_list()
+  {
+      return {&first_json, &second_json};
+  }
+
+  void update_json_list(vector<json> &values)
+  {
+      values.push_back(&third_json);
   }
 
   void update_strings(vector<string> &strings)

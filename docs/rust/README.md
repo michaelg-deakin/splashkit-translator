@@ -24,24 +24,40 @@ sudo apt install build-essential cmake
 
 ## Linking the library
 
-Create a reference to the `splashkit.rs` file. Note the directory is relative to the current folder directory.
+The generated `splashkit.rs` file is self-contained; no adjacent generated files are required.
 
 ```rust
 #[path = "./splashkit-core/generated/rust/splashkit.rs"]
-```
-
-Reference the module that will be used.
-
-```rust
 mod splashkit;
 ```
 
-Add a using statement so you do not require referencing the module repeatedly.
+Use a function through its module. For example, `write_line` is in the `write_line` module:
 
 ```rust
-use splashkit::say_yay();
+splashkit::write_line::write_line("Hello, world!");
+```
+
+The function is also re-exported at the root for compatibility:
+
+```rust
+splashkit::write_line("Hello, world!");
+```
+
+For browsing the API by area, functions are also grouped into modules:
+
+```rust
+splashkit::terminal::write_line("Hello, world!");
+splashkit::graphics::draw_line(...);
 ```
 
 ## Test
 
 TBC
+
+## Vectors
+
+The Rust translator supports vectors of primitive types and strings, exposed as
+`Vec<T>`. Vector parameters and return values are marshalled through the
+SplashKit C interface. Structured vectors such as `line`, `triangle`, and
+opaque `json` handles are supported as well. Opaque handles remain raw pointers;
+manage their lifetime with the corresponding SplashKit functions.

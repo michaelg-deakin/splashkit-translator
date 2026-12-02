@@ -10,6 +10,40 @@ using namespace std;
 namespace splashkit_lib
 {
   /**
+   * @field x
+   * @field y
+   */
+  struct point_2d
+  {
+    double x, y;
+  };
+
+  /**
+   * @field start_point
+   * @field end_point
+   */
+  struct line
+  {
+    point_2d start_point;
+    point_2d end_point;
+  };
+
+  /**
+   * @field points
+   */
+  struct triangle
+  {
+    point_2d points[3];
+  };
+
+  /**
+   * Opaque JSON test value.
+   *
+   * @attribute class json
+   */
+  typedef struct json_data *json;
+
+  /**
    * description.
    *
    * @param message message
@@ -76,4 +110,29 @@ namespace splashkit_lib
    * @return An array of strings
    */
   vector<string> get_messages();
+
+  /**
+   * @return Lines to verify structured vector conversion.
+   */
+  vector<line> get_lines();
+
+  /**
+   * @param lines Lines to modify.
+   */
+  void update_lines(vector<line> &lines);
+
+  /**
+   * @return Triangles to verify array fields in structured vectors.
+   */
+  vector<triangle> get_triangles();
+
+  /**
+   * @return Opaque values to verify pointer vectors.
+   */
+  vector<json> get_json_list();
+
+  /**
+   * @param values Values to modify.
+   */
+  void update_json_list(vector<json> &values);
 }

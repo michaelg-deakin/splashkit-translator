@@ -1,0 +1,1 @@
+/home/michael/Git/Splashkit/splashkit-translator/test_rust/target/debug/test_rust: /home/michael/Git/Splashkit/splashkit-translator/test_rust/build.rs /home/michael/Git/Splashkit/splashkit-translator/test_rust/src/main.rs /home/michael/Git/Splashkit/splashkit-translator/test_rust/src/splashkit_external.rs
