@@ -94,28 +94,39 @@ module Translators
       RUST_KEYWORDS.include?(variable_name) ? "r##{variable_name}" : variable_name
     end
 
-    def rust_function_modules
-      function_groups = {}
-      @data.each do |header_name, header_data|
-        next unless header_data.is_a?(Hash) && header_data[:functions].is_a?(Array)
+    def rust_modules
+      all_group_data = @data
+        .group_by { |_, header| header[:group] }
+        .map do |group_key, group_data|
+          group_template = {
+            brief: '',
+            description: '',
+            functions: [],
+            typedefs: [],
+            structs: [],
+            enums: [],
+            defines: []
+          }
+          group_data =
+            group_data.to_h.values.reduce(group_template) do |memo, header_data|
+              header_data.each do |key, value|
+                next if value.nil? || !memo.key?(key)
+                memo[key] += value unless value.empty?
+              end
+              memo
+            end
+          [group_key, group_data]
+        end.sort.to_h
 
-        group = (header_data[:group] || header_name).to_s.variable_case
-        header_data[:functions].each do |function|
-          function_groups[function.object_id] = group
-        end
+      all_group_data.each_value do |group_data|
+        function_pointers, typealias_pointers =
+          group_data[:typedefs].partition { |item| item[:is_function_pointer] == true }
+
+        group_data[:function_pointer] = function_pointers
+        group_data[:typealias_pointer] = typealias_pointers
       end
 
-      modules = @functions.group_by { |function| function[:name].to_s.variable_case }
-      modules.map do |name, functions|
-        identifier = rust_variable_name(name)
-        groups = functions.filter_map { |function| function_groups[function.object_id] }.uniq.sort
-        {
-          identifier: identifier,
-          file_name: identifier.delete_prefix('r#'),
-          functions: functions.sort_by { |function| sk_function_name_for(function) },
-          group: groups.first || 'other'
-        }
-      end.sort_by { |function_module| [function_module[:group], function_module[:identifier]] }
+      return all_group_data
     end
 
     def rust_struct_field_type(type_data)

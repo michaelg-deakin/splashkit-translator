@@ -1,38 +1,30 @@
 <%# Self-contained Rust bindings for the SplashKit interface. %>
-#![allow(non_camel_case_types, non_snake_case, unused_imports,dead_code)]
-
-mod shared {
-<%= read_template('shared').lines.map { |line| line.strip.empty? ? "\n" : "    #{line}" }.join %>
-}
-
 <%
-  rust_function_modules.group_by { |function_module| function_module[:group] }.each do |group, function_modules|
-%>
-
-// SplashKit <%= group %> API
-pub mod <%= group %> {
-    use crate::shared::*;
-<%
-    function_modules.each do |function_module|
-      identifier = function_module[:identifier]
-      @current_function_module = function_module[:functions]
-%>
-
-<%= read_template('function').lines.map { |line| line.strip.empty? ? "\n" : "    #{line}" }.join %>
-<%
-    end
-  %>
-}
-<%
+  def indented_template(source, spaces = 4)
+    indent = " " * spaces
+    source.gsub(/^.+$/, "#{indent}\\0")
   end
 %>
+#![allow(non_camel_case_types, non_snake_case, unused_imports,dead_code)]
+
+
+mod raw {
+<%= indented_template(read_template 'implementation/raw') %>
+}
+
+
+mod mappers {
+<%= indented_template(read_template 'implementation/mappers') %>
+}
+
+<%= read_template 'implementation/interface' %>
 
 pub mod prelude {
-<%
-  rust_function_modules.group_by { |function_module| function_module[:group] }.each do |group, function_modules|
+<% 
+  rust_modules.each do |module_name, module_data| 
 %>
-    pub use crate::<%= group %>::*;
-<%
+    pub use crate::<%= module_name %>::*;
+<% 
   end
 %>
 }

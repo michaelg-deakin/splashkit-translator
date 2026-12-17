@@ -1,5 +1,8 @@
+<%#
+  Safe wrapper for foreign SplashKit enums for the current module
+%>
 <%
-  @enums.each do |enum|
+  @current_module[:enums].each do |enum|
     type_name = enum[:name].type_case
 
     enum[:description].lines do |line|

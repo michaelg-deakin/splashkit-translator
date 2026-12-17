@@ -1,11 +1,3 @@
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct __sklib_string {
-    string: *mut c_char,
-    size: u32,
-    ptr: *mut c_void,
-}
-
 impl HasSklibType for String {
     type SklibType = __sklib_string;
 
@@ -42,18 +34,3 @@ impl HasSklibType for &str {
         panic!("Because the lifetime of the sklib string is not known, we cannot create a &str from it.");
     }
 }
-
-pub unsafe fn __skadapter__free_input_string(value: __sklib_string) {
-    unsafe {
-        __skadapter__free_input_string_ptr(value.string);
-    }
-}
-
-pub unsafe fn __skadapter__free_input_string_ptr(value: *mut c_char) {
-    if !value.is_null() {
-        unsafe {
-            drop(CString::from_raw(value));
-        }
-    }
-}
-

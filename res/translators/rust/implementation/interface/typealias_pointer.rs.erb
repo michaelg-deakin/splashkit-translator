@@ -1,5 +1,8 @@
+<%#
+  Safe wrapper for foreign SplashKit typealias pointers for the current module
+%>
 <%
-  @typealiases.each do |typealias|
+  @current_module[:typealias_pointer].each do |typealias|
 %>
 
 #[derive(Clone)]

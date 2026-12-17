@@ -1,9 +1,33 @@
+<%#
+    Generates the contents of the "mappers" module in the bindings.
+    This module contains the `HasSklibType` trait,
+    which helps convert Rust structs to their native SplashKit types.
+    This module also implements this trait on some standard Rust types.
+%>
+
+use crate::raw::*;
+use crate::prelude::*;
+use std::ffi::{CStr, CString};
+use std::os::raw::{c_char, c_void};
+use std::ptr;
+
+/// A trait for Rust types that can be mapped to a specific Sklib type, and vice versa.
+pub trait HasSklibType {
+    type SklibType;
+
+    /// Convert this value into it's Sklib equivalent type.
+    fn to_sklib_type(self) -> Self::SklibType;
+    /// Convert a value with a Sklib type into a Rust type
+    fn from_sklib_type(value: Self::SklibType) -> Self;
+}
+
 <%= read_template 'implementation/mappers/bool' %>
+
 <%= read_template 'implementation/mappers/char' %>
+
 <%= read_template 'implementation/mappers/direct' %>
+
 <%= read_template 'implementation/mappers/string' %>
-<%= read_template 'implementation/mappers/struct' %>
-<%= read_template 'implementation/mappers/enum' %>
-<%= read_template 'implementation/mappers/typealias_pointer' %>
-<%= read_template 'implementation/mappers/function_pointer' %>
+
 <%= read_template 'implementation/mappers/vectors' %>
+

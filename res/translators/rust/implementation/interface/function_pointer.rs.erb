@@ -1,5 +1,8 @@
+<%#
+  Safe wrapper for foreign SplashKit functions pointers for the current module
+%>
 <%
-  @function_pointers.each do |function_pointer|
+  @current_module[:function_pointer].each do |function_pointer|
     fn_type = rust_function_pointer_type(function_pointer)
 %>
 pub struct <%= function_pointer[:name].type_case %> {

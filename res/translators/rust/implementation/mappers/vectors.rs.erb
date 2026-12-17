@@ -6,15 +6,6 @@
     lib_type = lib_type_for(type)
     is_string = type == 'string'
 %>
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct __sklib_vector_<%= type %> {
-    data_from_app: *mut <%= lib_type %>,
-    size_from_app: u32,
-    data_from_lib: *mut <%= lib_type %>,
-    size_from_lib: u32,
-}
-
 impl HasSklibType for Vec<<%= sk_type %>> {
     type SklibType = __sklib_vector_<%= type %>;
 
@@ -62,26 +53,6 @@ impl HasSklibType for Vec<<%= sk_type %>> {
         result
     }
 }
-
-pub unsafe fn __skadapter__free_input_vector_<%= type %>(value: __sklib_vector_<%= type %>) {
-    if !value.data_from_app.is_null() {
-        let data = unsafe {
-            Box::from_raw(std::slice::from_raw_parts_mut(
-                value.data_from_app,
-                value.size_from_app as usize,
-            ))
-        };
-<% if is_string %>
-        for item in data.iter() {
-            unsafe {
-                __skadapter__free_input_string(*item);
-            }
-        }
-<% end %>
-        drop(data);
-    }
-}
-
 <%
   end
 %>
