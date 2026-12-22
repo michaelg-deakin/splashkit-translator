@@ -1,0 +1,48 @@
+<%#
+  Safe wrapper for foreign SplashKit struct for the current module
+%>
+<%
+  @current_module[:structs].each do |struct|
+%>
+
+#[derive(Clone)]
+pub struct <%= struct[:name].type_case %> {
+<%
+    struct[:fields].each do |field_name, field_data|
+%>
+    pub <%= field_name.field_case %>: <%= rust_struct_field_type(field_data) %>,
+<%
+    end
+%>
+}
+
+impl HasSklibType for <%= struct[:name].type_case %> {
+    type SklibType = __sklib_<%= struct[:name] %>;
+
+    fn to_sklib_type(self) -> Self::SklibType {
+        __sklib_<%= struct[:name] %> {
+    <%
+    struct[:fields].each do |field_name, field_data|
+    %>
+      <%= field_name.field_case %>: self.<%= field_name.field_case %>, 
+    <%
+    end
+    %>
+    }
+    }
+
+    fn from_sklib_type(value: Self::SklibType) -> Self {
+        <%= struct[:name].type_case %> {
+        <%
+            struct[:fields].each do |field_name, field_data|
+        %>
+            <%= field_name.field_case %>: value.<%= field_name.field_case %>,
+        <%
+            end
+        %>
+        }
+    }
+}
+<%
+    end
+%>

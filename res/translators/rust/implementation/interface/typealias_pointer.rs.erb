@@ -1,0 +1,28 @@
+<%#
+  Safe wrapper for foreign SplashKit typealias pointers for the current module
+%>
+<%
+  @current_module[:typealias_pointer].each do |typealias|
+%>
+
+#[derive(Clone)]
+pub struct <%= typealias[:name].type_case %> {
+    raw: *mut c_void,
+}
+
+impl HasSklibType for <%= typealias[:name].type_case %> {
+    type SklibType = *mut c_void;
+
+    fn to_sklib_type(self) -> Self::SklibType {
+        self.raw
+    }
+
+    fn from_sklib_type(value: Self::SklibType) -> Self {
+        <%= typealias[:name].type_case %> {
+            raw: value
+        }
+    }
+}
+<%
+  end
+%>

@@ -1,0 +1,30 @@
+<%# Self-contained Rust bindings for the SplashKit interface. %>
+<%
+  def indented_template(source, spaces = 4)
+    indent = " " * spaces
+    source.gsub(/^.+$/, "#{indent}\\0")
+  end
+%>
+#![allow(non_camel_case_types, non_snake_case, unused_imports,dead_code)]
+
+
+mod raw {
+<%= indented_template(read_template 'implementation/raw') %>
+}
+
+
+mod mappers {
+<%= indented_template(read_template 'implementation/mappers') %>
+}
+
+<%= read_template 'implementation/interface' %>
+
+pub mod prelude {
+<% 
+  rust_modules.each do |module_name, module_data| 
+%>
+    pub use crate::<%= module_name %>::*;
+<% 
+  end
+%>
+}

@@ -1,0 +1,21 @@
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct __sklib_string {
+    pub(crate) string: *mut c_char,
+    pub(crate) size: u32,
+    pub(crate) ptr: *mut c_void,
+}
+
+pub unsafe fn __skadapter__free_input_string(value: __sklib_string) {
+    unsafe {
+        __skadapter__free_input_string_ptr(value.string);
+    }
+}
+
+pub unsafe fn __skadapter__free_input_string_ptr(value: *mut c_char) {
+    if !value.is_null() {
+        unsafe {
+            drop(CString::from_raw(value));
+        }
+    }
+}

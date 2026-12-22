@@ -1,0 +1,35 @@
+<%#
+    Generates the user-facing interface of these bindings.
+    A module is generated for every SplashKit "group",
+    which contains safe wrappers for items in that group, (such as structs, enums, functions, etc)
+%>
+<% 
+  rust_modules.each do |module_name, module_data| 
+    @current_module = module_data
+%>
+
+// SplashKit <%= module_name %> API
+pub mod <%= module_name %> {
+    use crate::raw::*;
+    use crate::mappers::*;
+    use crate::prelude::*;
+
+    use std::ffi::{CStr, CString};
+    use std::os::raw::{c_char, c_void};
+    use std::ptr;
+
+<%= indented_template(read_template('implementation/interface/struct')) %>
+
+<%= indented_template(read_template('implementation/interface/typealias_pointer')) %>
+
+<%= indented_template(read_template('implementation/interface/function_pointer')) %>
+
+<%= indented_template(read_template('implementation/interface/enum')) %>
+
+<%= indented_template(read_template('implementation/interface/function')) %>
+
+}
+
+<%
+  end
+%>

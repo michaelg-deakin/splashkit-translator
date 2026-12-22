@@ -1,0 +1,27 @@
+<%#
+  Safe wrapper for foreign SplashKit functions pointers for the current module
+%>
+<%
+  @current_module[:function_pointer].each do |function_pointer|
+    fn_type = rust_function_pointer_type(function_pointer)
+%>
+pub struct <%= function_pointer[:name].type_case %> {
+    raw: <%= fn_type %> 
+}
+
+impl HasSklibType for <%= function_pointer[:name].type_case %> {
+    type SklibType = <%= fn_type %>;
+
+    fn to_sklib_type(self) -> Self::SklibType {
+        self.raw
+    }
+
+    fn from_sklib_type(value: Self::SklibType) -> Self {
+        <%= function_pointer[:name].type_case %> {
+            raw: value
+        }
+    }
+}
+<%
+  end
+%>
